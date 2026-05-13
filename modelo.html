@@ -1,0 +1,491 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Porto Seguro Auto | Bataza Corretora de Seguros</title><meta name="description" content="Landing page focada em Seguro Auto Porto Seguro, com formulário de cotação e atendimento via WhatsApp." /><style>
+    :root{
+      --porto-blue:#00A3E0;
+      --porto-blue-dark:#0E3A63;
+      --porto-ink:#111827;
+      --porto-bg:#F4F7FB;
+      --porto-line:#DCE5EF;
+      --porto-text:#1C2A39;
+      --porto-muted:#5A6A7C;
+      --white:#ffffff;
+      --wa:#25D366;
+      --shadow:0 16px 40px rgba(14,58,99,.10);
+      --radius:26px;
+      --radius-sm:18px;
+      --max:1180px;
+    }
+
+    *{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      font-family:Arial, Helvetica, sans-serif;
+      background:linear-gradient(180deg,#f8fbff 0%, #f3f7fb 100%);
+      color:var(--porto-text);
+      line-height:1.5;
+      overflow-x:hidden;
+    }
+    img{display:block;max-width:100%}
+    a{text-decoration:none;color:inherit}
+    .container{width:min(calc(100% - 32px), var(--max));margin:0 auto}
+    .section{padding:84px 0}
+    .eyebrow{
+      display:inline-flex;align-items:center;
+      font-size:.84rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+      color:var(--porto-blue-dark);
+      background:#EAF7FD;
+      border:1px solid #D5EEF8;
+      border-radius:999px;
+      padding:10px 14px;
+      margin-bottom:18px;
+    }
+    .section-title{
+      font-size:clamp(2rem,3.7vw,3.35rem);
+      line-height:1.02;
+      letter-spacing:-.03em;
+      color:var(--porto-blue-dark);
+      margin-bottom:14px;
+      max-width:760px;
+    }
+    .section-subtitle{
+      max-width:790px;
+      color:var(--porto-muted);
+      font-size:1.03rem;
+      margin-bottom:32px;
+    }
+
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:10px;
+      padding:15px 24px;border-radius:999px;border:none;cursor:pointer;
+      font-weight:800;font-size:1rem;transition:.25s ease;
+    }
+    .btn-primary{
+      background:linear-gradient(135deg,var(--porto-blue),#31B8EF);
+      color:#fff;box-shadow:0 16px 34px rgba(0,163,224,.22);
+    }
+    .btn-primary:hover{transform:translateY(-2px);filter:brightness(1.03)}
+    .btn-outline{
+      background:#fff;color:var(--porto-blue-dark);border:1.5px solid #D9E5F0;
+    }
+    .btn-outline:hover{transform:translateY(-2px)}
+    .btn-wa{
+      background:var(--wa);color:#fff;box-shadow:0 14px 28px rgba(37,211,102,.22);
+    }
+
+    .header{
+      position:sticky;top:0;z-index:1000;
+      background:rgba(255,255,255,.92);backdrop-filter:blur(12px);
+      border-bottom:1px solid rgba(14,58,99,.08);
+    }
+    .header-inner{
+      min-height:84px;display:flex;align-items:center;justify-content:space-between;gap:18px;
+    }
+    .brand img{height:62px;max-width:260px;width:auto;object-fit:contain}
+    .nav{display:flex;align-items:center;gap:26px}
+    .nav a{font-weight:700;font-size:.96rem;color:var(--porto-blue-dark)}
+    .nav a:hover{color:var(--porto-blue)}
+    .header-actions{display:flex;align-items:center;gap:12px}
+    .menu-toggle{
+      display:none;width:48px;height:48px;border-radius:9px;border:1px solid #DFE7EF;background:#fff;color:var(--porto-blue-dark);
+      font-size:1.4rem;cursor:pointer;
+    }
+
+    .hero{
+      position:relative;
+      min-height:620px;
+      display:flex;align-items:center;
+      background:
+        linear-gradient(90deg, rgba(248,251,255,.90) 0%, rgba(248,251,255,.84) 24%, rgba(248,251,255,.52) 49%, rgba(248,251,255,.10) 100%),
+        url('assets/img/imagem_fundo_hero.png') center center / cover no-repeat;
+      overflow:hidden;
+    }
+    .hero::before{
+      content:"";
+      position:absolute;inset:auto auto -140px -120px;
+      width:360px;height:360px;border-radius:50%;
+      background:radial-gradient(circle, rgba(0,163,224,.12) 0%, rgba(0,163,224,0) 72%);
+      pointer-events:none;
+    }
+    .hero-grid{
+      display:grid;
+      grid-template-columns:minmax(0,1.05fr) 390px;
+      gap:38px;
+      align-items:center;
+      width:min(100%, 1080px);
+      margin:0 auto;
+      padding:0 28px;
+    }
+    .hero-copy{
+      max-width:610px;
+      padding:28px 0 28px 8px;
+    }
+    .hero-kicker{
+      display:inline-flex;align-items:center;
+      padding:10px 14px;border-radius:999px;
+      background:rgba(255,255,255,.78);
+      border:1px solid rgba(14,58,99,.08);
+      color:var(--porto-blue-dark);
+      font-weight:800;font-size:.85rem;
+      margin-bottom:18px;
+    }
+    .hero h1{
+      font-size:clamp(2.25rem,4.8vw,4rem);
+      line-height:.95;
+      letter-spacing:-.045em;
+      color:var(--porto-blue-dark);
+      margin-bottom:14px;
+      max-width:680px;
+    }
+    .hero p{
+      color:#526377;
+      font-size:1rem;
+      max-width:580px;
+      margin-bottom:20px;
+    }
+    .hero-points{
+      display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:10px;margin-bottom:22px;max-width:640px;
+    }
+    .hero-points .point{
+      background:rgba(255,255,255,.86);
+      border:1px solid rgba(14,58,99,.08);
+      border-radius:8px;
+      padding:13px 15px;
+      box-shadow:0 10px 26px rgba(14,58,99,.06);
+      font-weight:700;color:var(--porto-blue-dark);
+      font-size:.93rem;
+    }
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:14px}
+    .hero-note{font-size:.95rem;color:#5E6E7F}
+
+    .quote-card{
+      width:100%;max-width:390px;justify-self:end;
+      background:rgba(255,255,255,.94);
+      border:1px solid rgba(14,58,99,.08);
+      border-radius:8px;
+      padding:20px;
+      box-shadow:var(--shadow);
+      backdrop-filter:blur(8px);
+    }
+    .quote-card h3{
+      font-size:1.28rem;line-height:1.05;color:var(--porto-blue-dark);margin-bottom:8px;
+    }
+    .quote-card p{font-size:.9rem;color:var(--porto-muted);margin-bottom:14px}
+
+    form{display:grid;gap:12px}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .field{display:grid;gap:6px}
+    .field label{font-size:.84rem;font-weight:800;color:var(--porto-blue-dark)}
+    .field input,.field select,.field textarea{
+      width:100%;padding:11px 12px;border-radius:8px;border:1.5px solid #D8E2EC;background:#fff;
+      font-size:.94rem;outline:none;color:var(--porto-text);
+    }
+    .field input:focus,.field select:focus,.field textarea:focus{
+      border-color:var(--porto-blue);box-shadow:0 0 0 4px rgba(0,163,224,.10);
+    }
+    .field textarea{min-height:72px;resize:vertical}
+    .form-note{font-size:.84rem;color:var(--porto-muted)}
+    .form-actions{display:grid;gap:10px;margin-top:0}
+
+    .section-soft{
+      background:linear-gradient(180deg,#F7FBFF 0%, #F2F7FC 100%);
+    }
+
+    .carousel-head{
+      display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:24px;
+    }
+    .carousel-controls{display:flex;gap:10px}
+    .carousel-btn{
+      width:46px;height:46px;border-radius:9px;border:1px solid #DCE6EF;background:#fff;color:var(--porto-blue-dark);
+      cursor:pointer;font-size:1.1rem;box-shadow:0 8px 20px rgba(14,58,99,.06);
+    }
+    .carousel{
+      display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;
+      scroll-behavior:smooth;padding-bottom:8px;scrollbar-width:none;cursor:grab;
+    }
+    .carousel::-webkit-scrollbar{display:none}
+    .carousel.dragging{cursor:grabbing;scroll-behavior:auto}
+
+    .info-card{
+      flex:0 0 calc(33.333% - 12px);
+      scroll-snap-align:start;
+      background:#fff;border:1px solid var(--porto-line);
+      border-radius:8px;overflow:hidden;box-shadow:var(--shadow);
+      min-height:100%;
+    }
+    .info-card .thumb{
+      height:215px;background:#F2F6FA;display:flex;align-items:center;justify-content:center;padding:26px;
+    }
+    .info-card .thumb img{
+      max-height:145px;width:auto;object-fit:contain;
+    }
+
+    .icon-card .thumb{
+      display:none;
+    }
+    .icon-card .content{
+      padding-top:22px;
+    }
+    .icon-card .title-row{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      margin-bottom:10px;
+    }
+    .icon-card .title-row img{
+      width:28px;
+      height:28px;
+      object-fit:contain;
+      flex:0 0 28px;
+    }
+    .icon-card .title-row h3{
+      margin:0;
+    }
+    .info-card .content{padding:22px}
+    .info-card h3{font-size:1.18rem;color:var(--porto-blue-dark);margin-bottom:10px}
+    .info-card p{font-size:.96rem;color:var(--porto-muted);margin-bottom:14px}
+    .info-card ul{list-style:none;display:grid;gap:8px}
+    .info-card li{
+      position:relative;padding-left:16px;color:#33475B;font-size:.94rem;
+    }
+    .info-card li::before{
+      content:"";position:absolute;left:0;top:9px;width:7px;height:7px;border-radius:50%;background:var(--porto-blue);
+    }
+
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+    .box{
+      background:#fff;border:1px solid var(--porto-line);border-radius:8px;padding:30px;box-shadow:var(--shadow);
+    }
+    .box.dark{
+      background:linear-gradient(135deg,var(--porto-blue-dark),#1C5789);
+      color:#fff;border:none;
+    }
+    .box h3{font-size:1.5rem;line-height:1.05;margin-bottom:12px}
+    .box p{color:inherit;opacity:.92;margin-bottom:16px}
+    .box ul{list-style:none;display:grid;gap:10px}
+    .box li{position:relative;padding-left:18px;font-size:.97rem}
+    .box li::before{
+      content:"";position:absolute;left:0;top:8px;width:8px;height:8px;border-radius:50%;background:var(--porto-blue);
+    }
+    .box.dark li::before{background:#fff}
+
+    .cta-band{
+      background:linear-gradient(135deg,var(--porto-blue),#3BC2F4);
+      color:#fff;border-radius:34px;padding:34px;
+      display:flex;justify-content:space-between;align-items:center;gap:18px;
+      box-shadow:0 18px 40px rgba(0,163,224,.22);
+    }
+    .cta-band h3{font-size:2rem;line-height:1.02;max-width:620px}
+    .cta-band p{opacity:.94;max-width:620px;margin-top:8px}
+
+    .footer{
+      background:var(--porto-blue-dark);color:#DBE8F7;padding:64px 0 26px;margin-top:84px;
+    }
+    .footer-grid{
+      display:grid;grid-template-columns:1.2fr .9fr .9fr .9fr;gap:26px;margin-bottom:28px;
+    }
+    .footer h4{font-size:1rem;color:#fff;margin-bottom:14px}
+    .footer p,.footer li,.footer a{font-size:.95rem;color:#D8E6F5}
+    .footer ul{list-style:none;display:grid;gap:10px}
+    .footer-logos{
+      display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:18px;
+    }
+    .footer-logos img{
+      height:48px;max-width:240px;width:auto;
+    }
+    .footer-logos img.logo-bataza-footer{
+      filter:brightness(0) invert(1);
+    }
+    .footer-bottom{
+      border-top:1px solid rgba(255,255,255,.14);padding-top:18px;
+      display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+      color:#B8CAE0;font-size:.9rem;
+    }
+
+    .floating-wa{
+      position:fixed;right:18px;bottom:18px;width:64px;height:64px;border-radius:50%;
+      background:#fff;display:flex;align-items:center;justify-content:center;z-index:1001;
+      box-shadow:0 14px 30px rgba(37,211,102,.30);animation:pulse 1.8s infinite;
+    }
+    .floating-wa img{width:64px;height:64px;border-radius:50%;object-fit:cover}
+    @keyframes pulse{
+      0%{box-shadow:0 0 0 0 rgba(37,211,102,.35)}
+      70%{box-shadow:0 0 0 18px rgba(37,211,102,0)}
+      100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}
+    }
+
+    @media (max-width:1100px){
+      .hero-grid,.grid-2,.footer-grid{grid-template-columns:1fr}
+      .hero{min-height:auto;padding:34px 0}
+      .quote-card{justify-self:start;max-width:100%}
+      .info-card{flex:0 0 calc(50% - 9px)}
+    }
+    @media (max-width:860px){
+      .nav,.header-actions .desktop-only{display:none}
+      .menu-toggle{display:block}
+      .header.mobile-open .nav{
+        display:flex;position:absolute;top:84px;left:16px;right:16px;background:#fff;border:1px solid #E2E8EF;border-radius:9px;
+        padding:18px;box-shadow:var(--shadow);flex-direction:column;align-items:flex-start;
+      }
+      .hero-grid{gap:24px;padding:0}
+      .hero-copy{padding:20px 0 0}
+      .hero-points,.form-grid{grid-template-columns:1fr}
+      .info-card{flex:0 0 86%}
+      .carousel-head,.cta-band{flex-direction:column;align-items:flex-start}
+      .carousel-controls{justify-content:flex-start}
+    }
+    @media (max-width:560px){
+      .container{width:min(calc(100% - 22px), var(--max))}
+      .section{padding:58px 0}
+      .brand img{height:44px}
+      .hero h1{font-size:2.35rem}
+      .hero-actions,.form-actions{flex-direction:column}
+      .hero-actions .btn,.form-actions .btn{width:100%}
+      .quote-card,.box,.info-card{border-radius:14px}
+      .info-card .thumb{height:185px}
+    }
+  
+    /* Ajuste final do hero mobile */
+    @media (max-width: 860px){
+      .hero{
+        padding-top: 28px !important;
+        padding-bottom: 28px !important;
+      }
+      .hero-grid{
+        grid-template-columns: 1fr !important;
+        width: calc(100% - 32px) !important;
+        margin: 0 auto !important;
+        padding: 0 !important;
+        gap: 22px !important;
+      }
+      .hero-copy{
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 auto !important;
+      }
+      .quote-card{
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 auto !important;
+      }
+      .hero-points,
+      .form-grid{
+        grid-template-columns: 1fr !important;
+      }
+    }
+
+    @media (max-width: 560px){
+      .hero-grid{
+        width: calc(100% - 40px) !important;
+      }
+      .hero-copy{
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+      }
+      .hero h1,
+      .hero p,
+      .hero-note,
+      .hero-points,
+      .hero-actions{
+        width: 100% !important;
+        max-width: 100% !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+      }
+      .quote-card{
+        padding: 14px !important;
+      }
+    }
+
+  </style></head><body><header class="header" id="topo"><div class="container header-inner"><a href="#topo" class="brand" aria-label="Bataza Corretora de Seguros"><img src="assets/img/logo-bataza-corretora.png" alt="Bataza Corretora de Seguros" /></a><nav class="nav"><a href="#coberturas">Coberturas</a><a href="#beneficios">Benefícios</a><a href="#detalhes">Detalhes</a><a href="#cotacao">Cotação</a></nav><div class="header-actions"><a class="btn btn-primary desktop-only" href="https://wa.me/5511945680366?text=Olá!%20Quero%20uma%20cotação%20de%20Seguro%20Auto%20Porto." target="_blank">Solicitar cotação</a><button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">☰</button></div></div></header><section class="hero"><div class="hero-grid"><div class="hero-copy"><div class="hero-kicker">Seguro Auto Porto Seguro</div><h1>Proteção completa para o seu carro com a confiança da Porto</h1><p>
+          Seguro Auto Porto Seguro, com coberturas essenciais, benefícios para o dia a dia
+          e atendimento consultivo da Bataza Corretora de Seguros para ajudar você a escolher a melhor proteção.
+        </p><div class="hero-points"><div class="point">Coberturas para roubo, furto, colisão e danos a terceiros</div><div class="point">Benefícios e serviços úteis para sua rotina com o carro</div><div class="point">Atendimento rápido pelo WhatsApp com cotação personalizada</div><div class="point">Suporte consultivo para contratação em todo o Brasil</div></div><div class="hero-actions"><a class="btn btn-primary" href="#cotacao">Quero minha cotação</a><a class="btn btn-outline" href="#beneficios">Ver benefícios</a></div><p class="hero-note"></p></div><div class="quote-card" id="cotacao"><h3>Solicite sua cotação</h3><p>Preencha os dados abaixo e envie sua solicitação direto para o WhatsApp da corretora.</p><form id="quoteForm"><div class="form-grid"><div class="field"><label for="nome">Nome completo</label><input type="text" id="nome" required placeholder="Seu nome" /></div><div class="field"><label for="whatsapp">WhatsApp</label><input type="tel" id="whatsapp" required placeholder="(00) 00000-0000" /></div><div class="field"><label for="email">E-mail</label><input type="email" id="email" placeholder="seuemail@exemplo.com" /></div><div class="field"><label for="cidade">Cidade/Estado</label><input type="text" id="cidade" placeholder="Curitiba/PR" /></div><div class="field"><label for="veiculo">Veículo</label><input type="text" id="veiculo" required placeholder="Ex.: Honda City Sedan" /></div><div class="field"><label for="ano">Ano do veículo</label><input type="text" id="ano" required placeholder="Ex.: 2023" /></div><div class="field"><label for="uso">Uso do veículo</label><select id="uso"><option value="">Selecione</option><option>Particular</option><option>Profissional</option><option>Aplicativo</option><option>Outro</option></select></div><div class="field"><label for="seguroAtual">Possui seguro atualmente?</label><select id="seguroAtual"><option value="">Selecione</option><option>Sim</option><option>Não</option></select></div></div><div class="form-actions"><button type="submit" class="btn btn-wa">Enviar pelo WhatsApp</button></div></form></div></div></section><section class="section section-soft" id="coberturas"><div class="container"><div class="eyebrow">Coberturas do seguro</div><div class="carousel-head"><div><h2 class="section-title">Coberturas que ajudam a proteger seu patrimônio</h2><p class="section-subtitle">
+            Um seguro auto mais completo considera eventos que realmente impactam a rotina do motorista e a segurança do veículo.
+          </p></div><div class="carousel-controls"><button class="carousel-btn" data-target="carousel-coberturas" data-dir="-1" aria-label="Voltar">←</button><button class="carousel-btn" data-target="carousel-coberturas" data-dir="1" aria-label="Avançar">→</button></div></div><div class="carousel" id="carousel-coberturas"><article class="info-card icon-card"><div class="content"><div class="title-row"><img src="assets/img/roubo_e_furto.png" alt="Roubo e furto" /><h3>Roubo e furto</h3></div><p>Proteção importante para reduzir o impacto financeiro em situações de subtração do veículo.</p><ul><li>Mais tranquilidade no dia a dia</li><li>Relevante em áreas de maior exposição</li></ul></div></article><article class="info-card icon-card"><div class="content"><div class="title-row"><img src="assets/img/perda_total.png" alt="Perda total" /><h3>Perda total</h3></div><p>Amparo para situações mais severas, quando os danos inviabilizam o reparo do automóvel.</p><ul><li>Maior proteção patrimonial</li><li>Condição essencial em uma cobertura robusta</li></ul></div></article><article class="info-card icon-card"><div class="content"><div class="title-row"><img src="assets/img/danos_a_terceiros.png" alt="Danos a terceiros" /><h3>Danos a terceiros</h3></div><p>Ajuda a proteger financeiramente em acidentes com prejuízos materiais e corporais a outras pessoas.</p><ul><li>Cobertura muito relevante na contratação</li><li>Importante para reduzir exposição financeira</li></ul></div></article><article class="info-card icon-card"><div class="content"><div class="title-row"><img src="assets/img/ocupantes_do_veiculo.png" alt="Ocupantes do veículo" /><h3>Ocupantes do veículo</h3></div><p>Opção voltada à proteção das pessoas que estão no automóvel em eventos previstos na apólice.</p><ul><li>Mais segurança para motorista e passageiros</li><li>Contribui para uma contratação mais completa</li></ul></div></article><article class="info-card icon-card"><div class="content"><div class="title-row"><img src="assets/img/protecao_aos_vidros.png" alt="Proteção aos vidros" /><h3>Proteção aos vidros</h3></div><p>Facilidade para ocorrências comuns envolvendo para-brisa, vidros laterais e outros itens previstos.</p><ul><li>Praticidade na rotina</li><li>Ajuda a evitar gastos inesperados</li></ul></div></article><article class="info-card icon-card"><div class="content"><div class="title-row"><img src="assets/img/atendimento_rapido.png" alt="Incêndio" /><h3>Incêndio</h3></div><p>Proteção importante para eventos que tragam danos relevantes ao veículo por fogo.</p><ul><li>Reforça a segurança patrimonial</li><li>Compõe planos mais amplos de proteção</li></ul></div></article><article class="info-card icon-card"><div class="content"><div class="title-row"><img src="assets/img/colisao.png" alt="Colisão" /><h3>Colisão</h3></div><p>Cobertura para acidentes com impacto, batidas e outros eventos previstos conforme a contratação.</p><ul><li>Essencial para quem usa o carro com frequência</li><li>Pode evitar altos custos de reparo</li></ul></div></article><article class="info-card icon-card"><div class="content"><div class="title-row"><img src="assets/img/cabos_de_carregamento.png" alt="Cabos de carregamento" /><h3>Cabos de carregamento</h3></div><p>Item que agrega valor em cenários específicos, especialmente para veículos com novas tecnologias.</p><ul><li>Complemento importante para alguns perfis</li><li>Mais aderência à realidade de uso</li></ul></div></article></div></div></section><section class="section" id="beneficios"><div class="container"><div class="eyebrow">Benefícios e serviços</div><div class="carousel-head"><div><h2 class="section-title">Vantagens que ampliam a experiência do Seguro Auto</h2><p class="section-subtitle">
+            Além das coberturas, benefícios adicionais podem trazer praticidade, economia e apoio em diferentes momentos da rotina.
+          </p></div><div class="carousel-controls"><button class="carousel-btn" data-target="carousel-beneficios" data-dir="-1" aria-label="Voltar">←</button><button class="carousel-btn" data-target="carousel-beneficios" data-dir="1" aria-label="Avançar">→</button></div></div><div class="carousel" id="carousel-beneficios"><article class="info-card"><div class="thumb"><img src="assets/img/motorista_da_vez.png" alt="Motorista da vez" /></div><div class="content"><h3>Motorista da vez</h3><p>Um apoio útil para situações em que o cliente precise de alternativa mais segura para voltar para casa.</p><ul><li>Mais conveniência em ocasiões específicas</li><li>Benefício que agrega valor à experiência</li></ul></div></article><article class="info-card"><div class="thumb"><img src="assets/img/desconto_em_estabelecimentos.png" alt="Desconto em estabelecimentos" /></div><div class="content"><h3>Desconto em estacionamento</h3><p>Benefício interessante para o uso urbano, ajudando a gerar economia em pontos conveniados.</p><ul><li>Mais praticidade no dia a dia</li><li>Vantagem valorizada por quem usa o carro com frequência</li></ul></div></article><article class="info-card"><div class="thumb"><img src="assets/img/servicos_residenciais.png" alt="Serviços residenciais" /></div><div class="content"><h3>Serviços residenciais</h3><p>Alguns pacotes podem trazer facilidades extras que vão além do automóvel e ampliam a percepção de valor.</p><ul><li>Ajuda em imprevistos do cotidiano</li><li>Diferencial relevante em planos mais completos</li></ul></div></article><article class="info-card"><div class="thumb"><img src="assets/img/credito_em_aplicativo_detransporte.png" alt="Crédito em aplicativo de transporte" /></div><div class="content"><h3>Crédito em aplicativo de transporte</h3><p>Um recurso útil para manter a mobilidade quando o veículo estiver indisponível em situações previstas.</p><ul><li>Conforto durante imprevistos</li><li>Melhora a experiência do segurado</li></ul></div></article><article class="info-card"><div class="thumb"><img src="assets/img/martelinho_de_outro.png" alt="Martelinho de ouro" /></div><div class="content"><h3>Martelinho de ouro</h3><p>Serviço valorizado para pequenos danos estéticos, contribuindo para a preservação visual do veículo.</p><ul><li>Ajuda a manter o carro bem cuidado</li><li>Benefício interessante para uso cotidiano</li></ul></div></article><article class="info-card"><div class="thumb"><img src="assets/img/roda_pneu_e_suspensao.png" alt="Roda, pneu e suspensão" /></div><div class="content"><h3>Roda, pneu e suspensão</h3><p>Proteções e serviços adicionais podem ser úteis para quem circula bastante e enfrenta condições variadas de via.</p><ul><li>Mais aderência ao uso real do carro</li><li>Ajuda em ocorrências comuns de trânsito</li></ul></div></article><article class="info-card"><div class="thumb"><img src="assets/img/servicos_para_o_veiculo.png" alt="Serviços para o veículo" /></div><div class="content"><h3>Serviços para o veículo</h3><p>Facilidades que reforçam a utilidade do seguro no dia a dia e ajudam a manter o carro em boas condições.</p><ul><li>Mais suporte além do sinistro</li><li>Benefícios percebidos na rotina</li></ul></div></article></div></div></section><section class="section section-soft" id="detalhes"><div class="container"><div class="eyebrow">Detalhes da contratação</div><h2 class="section-title">O que analisar antes de fechar seu Seguro Auto</h2><p class="section-subtitle">
+        Uma boa contratação precisa considerar seu perfil, seu veículo e o tipo de uso no dia a dia. Isso ajuda a buscar equilíbrio entre proteção e investimento.
+      </p><div class="grid-2"><div class="box"><h3>Fatores que influenciam na cotação</h3><p>Esses pontos costumam impactar diretamente na análise e no valor final do seguro.</p><ul><li>Marca, modelo e ano do veículo</li><li>Perfil do condutor principal</li><li>CEP de circulação e pernoite</li><li>Uso particular, profissional ou aplicativo</li><li>Histórico de seguro anterior</li><li>Tipo de cobertura desejada</li><li>Benefícios e serviços complementares</li></ul></div><div class="box dark"><h3>Por que cotar com a Bataza</h3><p>A Bataza Corretora de Seguros mantém o atendimento consultivo e humanizado para ajudar você a encontrar a opção mais alinhada ao seu momento.</p><ul><li>Atendimento rápido e direto pelo WhatsApp</li><li>Explicação clara das coberturas</li><li>Apoio para comparar benefícios e diferenciais</li><li>Processo simples para envio dos dados</li><li>Atendimento para clientes em todo o Brasil</li></ul></div></div></div></section><section class="section"><div class="container"><div class="cta-band"><div><h3>Pronto para cotar seu Seguro Auto Porto?</h3><p>Fale com a Bataza Corretora de Seguros e receba atendimento consultivo para encontrar a melhor proteção para o seu carro.</p></div><a class="btn btn-wa" href="https://wa.me/5511945680366?text=Olá!%20Quero%20uma%20cotação%20de%20Seguro%20Auto%20Porto." target="_blank">Chamar no WhatsApp</a></div></div></section><footer class="footer"><div class="container"><div class="footer-grid"><div><div class="footer-logos"><img src="assets/img/logo-bataza-corretora.png" alt="Bataza Corretora de Seguros" /></div><p>
+            Bataza Corretora de Seguros, CNPJ 43.487.604/0001-17, com atendimento consultivo para Seguro Auto, apoiando clientes na escolha
+            da melhor solução conforme o perfil e as necessidades de proteção.
+          </p></div><div><h4>Contato</h4><ul><li><a href="https://wa.me/5511945680366" target="_blank">WhatsApp: (11) 94568-0366</a></li><li><a href="tel:+5511945680366">Telefone: (11) 94568-0366</a></li><li>Atendimento Nacional</li></ul></div><div><h4>Navegação</h4><ul><li><a href="#topo">Início</a></li><li><a href="#coberturas">Coberturas</a></li><li><a href="#beneficios">Benefícios</a></li><li><a href="#detalhes">Detalhes</a></li><li><a href="#cotacao">Cotação</a></li></ul></div><div><h4>Informações</h4><ul><li>Seguro Auto Porto</li><li>Cotação personalizada</li><li>Atendimento via WhatsApp</li><li>Benefícios e serviços</li><li>Suporte consultivo</li></ul></div></div><div class="footer-bottom"><span>© 2026 Bataza Corretora de Seguros. Todos os direitos reservados.</span></div></div></footer><a class="floating-wa" href="https://wa.me/5511945680366?text=Olá!%20Quero%20uma%20cotação%20de%20Seguro%20Auto%20Porto." target="_blank" aria-label="WhatsApp"><img src="assets/img/icone_wahatsapp.png" alt="WhatsApp" /></a><script>
+    const header = document.querySelector('.header');
+    const menuToggle = document.getElementById('menuToggle');
+
+    menuToggle.addEventListener('click', () => {
+      header.classList.toggle('mobile-open');
+    });
+
+    document.querySelectorAll('.nav a').forEach(link => {
+      link.addEventListener('click', () => {
+        header.classList.remove('mobile-open');
+      });
+    });
+
+    document.querySelectorAll('.carousel-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetId = btn.getAttribute('data-target');
+        const dir = Number(btn.getAttribute('data-dir'));
+        const carousel = document.getElementById(targetId);
+        const amount = carousel.offsetWidth * 0.85;
+        carousel.scrollBy({ left: amount * dir, behavior: 'smooth' });
+      });
+    });
+
+    document.querySelectorAll('.carousel').forEach((carousel) => {
+      let isDown = false;
+      let startX;
+      let scrollLeft;
+
+      carousel.addEventListener('mousedown', (e) => {
+        isDown = true;
+        carousel.classList.add('dragging');
+        startX = e.pageX - carousel.offsetLeft;
+        scrollLeft = carousel.scrollLeft;
+      });
+
+      carousel.addEventListener('mouseleave', () => {
+        isDown = false;
+        carousel.classList.remove('dragging');
+      });
+
+      carousel.addEventListener('mouseup', () => {
+        isDown = false;
+        carousel.classList.remove('dragging');
+      });
+
+      carousel.addEventListener('mousemove', (e) => {
+        if (!isDown) return;
+        e.preventDefault();
+        const x = e.pageX - carousel.offsetLeft;
+        const walk = (x - startX) * 1.4;
+        carousel.scrollLeft = scrollLeft - walk;
+      });
+    });
+
+    document.getElementById('quoteForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const val = (id) => document.getElementById(id).value.trim();
+
+      const texto = `Olá! Quero solicitar uma cotação de Seguro Auto Porto.
+
+*Dados do cliente*
+Nome: ${val('nome')}
+WhatsApp: ${val('whatsapp')}
+E-mail: ${val('email') || 'Não informado'}
+Cidade/Estado: ${val('cidade') || 'Não informado'}
+
+*Dados do veículo*
+Veículo: ${val('veiculo')}
+Ano: ${val('ano')}
+Uso do veículo: ${val('uso') || 'Não informado'}
+Possui seguro atualmente: ${val('seguroAtual') || 'Não informado'}
+
+Enviado pelo site da Bataza Corretora de Seguros.`;
+
+      const url = `https://wa.me/5511945680366?text=${encodeURIComponent(texto)}`;
+      window.open(url, '_blank');
+    });
+  </script></body></html>
